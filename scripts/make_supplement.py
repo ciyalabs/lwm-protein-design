@@ -60,6 +60,10 @@ def main() -> None:
 
     shutil.copy(ROOT / "REVIEWERS.md", staged / "REVIEWERS.md")
 
+    # This builder is a submission tool, not part of the research code, and its
+    # own patterns below would trip the scan it performs.
+    (staged / "scripts" / Path(__file__).name).unlink(missing_ok=True)
+
     # Verify before packaging, not after.
     failures = []
     for f in sorted(staged.rglob("*")):
