@@ -1,0 +1,128 @@
+# Held-out registry — Step 0.3 leakage firewall.
+#
+# Every entry here is excluded from BOTH reward-head and dynamics training.
+# The `leaks_into` lists were produced by mmseqs homology search, not by name
+# matching, and are reproduced by scripts/check_firewall.py. Three of them were
+# not anticipated when the plan was written:
+#
+#   - SPG2_STRSG_Tsuboyama_2023_5UBS is an 89% GB1 homolog
+#   - ParD2 and ParD3 appear in ProteinGym under the UniProt id F7YBW8_MESOW,
+#     a name that matches neither landscape
+#   - SSMuLA's DHFR is a NUCLEOTIDE sequence; it only matched DYR_ECOLI after
+#     translation, so a protein-level search alone misses it
+#
+# FLIP2 was added to the plan as a training source for higher-order splits and
+# turns out to contain GB1 and TrpB outright. Its gb1 and trpb subsets are
+# therefore excluded too.
+
+identity_threshold: 0.70   # ParD2 leaks at 71.2%; anything at or above this is a leak
+
+held_out:
+  - name: TrpB4
+    role: primary H4 landscape
+    source: SSMuLA
+    parent_fasta: data/raw/ssmula/extracted/data/TrpB/TrpB.fasta
+    leaks_into:
+      - {source: FLIP2, id: trpb, identity: 0.992}
+
+  - name: TEV
+    role: primary H4 landscape
+    source: SSMuLA
+    parent_fasta: data/raw/ssmula/extracted/data/TEV/TEV.fasta
+    leaks_into: []          # the 50% hit to POLG_CXB3N spans 26 aa at qcov 0.11; spurious
+
+  - name: GB1
+    role: third H4 landscape (92% dead — see DATA_REGISTER.md)
+    source: SSMuLA
+    parent_fasta: data/raw/ssmula/extracted/data/GB1/GB1.fasta
+    leaks_into:
+      - {source: ProteinGym, id: SPG1_STRSG_Olson_2014, identity: 1.000}
+      - {source: ProteinGym, id: SPG1_STRSG_Wu_2016, identity: 1.000}
+      - {source: ProteinGym, id: SPG2_STRSG_Tsuboyama_2023_5UBS, identity: 0.892}
+      - {source: FLIP2, id: gb1, identity: 1.000}
+
+  - name: ParD2
+    role: negative control (near-additive, 0.158)
+    source: SSMuLA
+    parent_fasta: data/raw/ssmula/extracted/data/ParD2/ParD2.fasta
+    leaks_into:
+      - {source: ProteinGym, id: F7YBW8_MESOW_Aakre_2015, identity: 0.712}
+      - {source: ProteinGym, id: F7YBW8_MESOW_Ding_2023, identity: 0.712}
+
+  - name: ParD3
+    role: negative control (near-additive, 0.148)
+    source: SSMuLA
+    parent_fasta: data/raw/ssmula/extracted/data/ParD3/ParD3.fasta
+    leaks_into:
+      - {source: ProteinGym, id: F7YBW8_MESOW_Aakre_2015, identity: 1.000}
+      - {source: ProteinGym, id: F7YBW8_MESOW_Ding_2023, identity: 1.000}
+
+  - name: DHFR
+    role: secondary landscape (nucleotide-level; 9 nt sites = 3 codons)
+    source: SSMuLA
+    parent_fasta: data/raw/ssmula/extracted/data/DHFR/DHFR.fasta
+    nucleotide: true        # must be translated before any homology check
+    leaks_into:
+      - {source: ProteinGym, id: DYR_ECOLI_Nguyen_2023, identity: 1.000}
+      - {source: ProteinGym, id: DYR_ECOLI_Thompson_2019, identity: 1.000}
+
+  - name: T7
+    role: secondary landscape
+    source: SSMuLA
+    parent_fasta: data/raw/ssmula/extracted/data/T7/T7.fasta
+    leaks_into: []
+
+# Everything above, flattened: these must never appear in a training split.
+banned_proteingym_assays:
+  - SPG1_STRSG_Olson_2014
+  - SPG1_STRSG_Wu_2016
+  - SPG2_STRSG_Tsuboyama_2023_5UBS
+  - F7YBW8_MESOW_Aakre_2015
+  - F7YBW8_MESOW_Ding_2023
+  - DYR_ECOLI_Nguyen_2023
+  - DYR_ECOLI_Thompson_2019
+  # Added 2026-11-26. Not a homology leak -- a leak that opened later. HIS3 was a
+  # training assay when this file was written, and nothing was wrong. Step 0.2 then
+  # extracted 13.5M combinatorially complete hypercubes from it, and Step 1.1 made
+  # those the project's only >=5-step path-level EVALUATION data (steps 1.1, 4.2,
+  # 6.4 and phase 7). Training on HIS7 and evaluating error growth on HIS3
+  # hypercubes is the exact failure the firewall exists to stop. The identity
+  # search could never have caught this: HIS3 is not one of the five held-out
+  # landscapes, so there was nothing to match it against.
+  - HIS7_YEAST_Pokusaeva_2019
+
+# Datasets used as EVALUATION data, mapped to the ProteinGym assay ids that
+# contain them. Every id listed here MUST appear in banned_proteingym_assays, and
+# tests/unit/test_firewall.py enforces that. Add a row the moment a dataset becomes
+# evaluation data -- skipping that step is exactly how HIS3 went unbanned for a
+# month after its hypercubes became the project's path-level ground truth.
+evaluation_sources:
+  GB1: [SPG1_STRSG_Olson_2014, SPG1_STRSG_Wu_2016, SPG2_STRSG_Tsuboyama_2023_5UBS]
+  ParD2: [F7YBW8_MESOW_Aakre_2015, F7YBW8_MESOW_Ding_2023]
+  ParD3: [F7YBW8_MESOW_Aakre_2015, F7YBW8_MESOW_Ding_2023]
+  DHFR: [DYR_ECOLI_Nguyen_2023, DYR_ECOLI_Thompson_2019]
+  HIS3: [HIS7_YEAST_Pokusaeva_2019]
+  TrpB4: []   # no ProteinGym assay contains it; it leaks into FLIP2 trpb instead
+  TEV: []     # no ProteinGym assay contains it
+  # Step 1.1 dropped T7 as a landscape (structured epistasis +0.003 -- pure noise),
+  # so it is no longer evaluation data. Left in held_out anyway: holding out more is
+  # the safe direction, and reclaiming it as training data is a decision to take
+  # deliberately, not a side effect of an audit.
+  T7: []
+
+banned_flip2_datasets:
+  - gb1
+  - trpb
+
+# The two-instance rule. A `benchmark` model may train on anything, including
+# the banned list, for comparability with the literature. A `planning` model may
+# not. The two must never be cross-reported, and no reported result may come from
+# a benchmark checkpoint.
+instances:
+  benchmark:
+    may_train_on_banned: true
+    usable_for: [literature comparison, FLIP protocol reproduction]
+    forbidden_for: [H3, H4, any Phase 6 result]
+  planning:
+    may_train_on_banned: false
+    usable_for: [everything]
