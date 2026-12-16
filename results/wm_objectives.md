@@ -4,7 +4,7 @@ The proposal trains the encoder with three auxiliary objectives on top of the su
 
 The encoder is a transformer by necessity. With a per-residue lookup table the next latent is the current one with a single row swapped, so dynamics prediction is trivial and the anchor has nothing to learn; the test would pass vacuously.
 
-Scored on precision@100 -- what a planner reads, and what Phase 9 showed ranks model classes correctly where global Spearman ranks them backwards.
+Scored on precision@100 -- what a planner reads, and what ranks model classes correctly where global Spearman ranks them backwards.
 
 ## Which objective is responsible?
 

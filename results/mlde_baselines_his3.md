@@ -11,7 +11,7 @@
 > measured. Hold HIS3's pool at a synthesisable 20,000 and the model wins **5.2×**, in line with every
 > other assay. The replacement measurements are `results/crossover_real.md` (91 of 92 multi-mutant
 > cells favour the model; 227 of 246 overall, p = 1 × 10⁻⁴⁶) and `results/crossover_decomposition.md`.
-> `RESEARCH_PLAN.md` Step 11.3 records the verdict, and the pool sweep in `crossover_real.md` locates
+> the research plan's Step 11.3 records the verdict, and the pool sweep in `crossover_real.md` locates
 > the crossover at pool/budget ≈ 3.3.
 >
 > The *method* accounting below — equal distinct reads, `+100` for unmeasured nominations, directed

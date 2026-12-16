@@ -1,6 +1,6 @@
 # E3 — which anti-collapse mechanism, judged on prediction and rollout?
 
-Registered before the run, **with the selection rule fixed in advance**: a mechanism is preferred only if it improves one-step latent error and rollout and does not cost precision@100. Effective rank and latent variance are diagnostics and are explicitly **not** selection criteria — selecting on rank is the mistake Step 3.2 had to be re-scoped around.
+Registered before the run, **with the selection rule fixed in advance**: a mechanism is preferred only if it improves one-step latent error and rollout and does not cost precision@100. Effective rank and latent variance are diagnostics and are explicitly **not** selection criteria — selecting on rank is the mistake this criterion was written to avoid.
 
 | arm | p@100 | one-step latent MSE | rel. to do-nothing | rollout k=8 | eff. rank ratio | latent var |
 |---|---:|---:|---:|---:|---:|---:|
@@ -21,7 +21,7 @@ Registered before the run, **with the selection rule fixed in advance**: a mecha
 
 ## Registered predictions
 
-- **E3.1** — ❌ FAIL: `none` effective_rank_ratio 0.598 against the Step 3.2 bar of 0.5
+- **E3.1** — ❌ FAIL: `none` effective_rank_ratio 0.598 against the registered bar of 0.5
 - **E3.2** — ✅ PASS: `sg` 0.971 against best 0.944 (none), gap +0.027
 - **E3.3** — ❌ FAIL: `none` -0.024 (2/9, 1 exact ties, p=0.180); `sg` -0.004 (3/9, 1 exact ties, p=0.508); `sg+sigreg` +0.014 (7/10, p=0.344); `ema` +0.013 (5/7, 3 exact ties, p=0.453); `ema+varcov` -0.001 (4/9, 1 exact ties, p=1.000)
 

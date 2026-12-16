@@ -24,7 +24,7 @@ Realised epistatic fraction 0.853; 360 true RSE doubles per cell.
 
 ## Addendum — the 4,000-read arms (E2.4, E2.5)
 
-Training on singles only is what makes every test double unseen, but it leaves the neural arms with **608 reads** — a regime where Phase 9 already established that one-hot ridge wins on everything, so a loss there reads as data-starved as much as representational. `BD_RSE_EXTRA=3392` appends labelled random sequences for 4,000 reads total, the budget every other Phase 13 experiment uses. No double is added at any budget; the guard filters draws at Hamming distance <= 2 and a unit test enforces it. Registered before these arms ran.
+Training on singles only is what makes every test double unseen, but it leaves the neural arms with **608 reads**, a regime in which one-hot ridge wins on everything, so a loss there reads as data-starved as much as representational. `BD_RSE_EXTRA=3392` appends labelled random sequences for 4,000 reads total, the budget every other Phase 13 experiment uses. No double is added at any budget; the guard filters draws at Hamming distance <= 2 and a unit test enforces it. Registered before these arms ran.
 
 | arm | RSE recall@N (4,000 reads) | (608 reads) | lift (4,000) | p@100 (4,000) |
 |---|---:|---:|---:|---:|

@@ -1,6 +1,4 @@
 project: ProteinDreamer
-spec: proposal.tex
-narrative: RESEARCH_PLAN.md
 phases:
 - id: '0'
   name: Groundwork
@@ -1144,7 +1142,7 @@ phases:
       correlation RISES monotonically with length, 0.6306 at L=32 to 0.9102 at L=256 under fixed
       budget and to 0.9330 under fixed reads-per-site. Length is not the mechanism; What remains item
       11 is re-pointed at alphabet usage, coupling structure and assay noise, and the "length is the
-      obvious suspect" line in RESEARCH_PLAN.md is withdrawn. E4.2 VACUOUS, not banked as a pass: it
+      obvious suspect" line in the research plan is withdrawn. E4.2 VACUOUS, not banked as a pass: it
       compares the magnitude of E4.1''s fall and there is no fall under either arm, so the arithmetic
       resolves only because a rise registers as a negative fall -- the scoring code labels it. E4.3
       PASS: k=1 correlation > 0.9 at every L (min 0.9454), so any decay compounds rather than
@@ -1202,7 +1200,7 @@ reminders:
 - id: decision_log
   text: Decision log maintained continuously.
 - id: plan_sync
-  text: Keep proposal.tex and RESEARCH_PLAN.md in sync.
+  text: Keep the proposal and the research plan in sync.
 - id: prereg
   text: Negative results are publishable here - if pre-registered.
 - id: lit_check

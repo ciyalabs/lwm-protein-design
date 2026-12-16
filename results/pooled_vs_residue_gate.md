@@ -97,7 +97,7 @@ The one exception is **PHOT_CHLRE_Chen_2023** -- the assay my earlier correction
 
 It is one assay. **CAPSD_AAV2S_Sinai_2021** diverges: latent effective rank 1.00 against an input rank of 66.00, with the latent's standard deviation growing from 3.35 at epoch 3 to 6.7e5 at epoch 20 and the one-step MSE reaching 1.8e13. The ratio pins at exactly 1.0000 because both it and the identity baseline are dominated by the same exploded norm -- the model has learned to predict nothing, expensively.
 
-This is not new. `RESEARCH_PLAN.md` already records that *"the registered baseline collapses outright on four of six assays"* and that CAPSD's latent reaches rank 1.0 and diverges to ~1e12. What three seeds add is that the divergence is **deterministic across seeds** (rank sd 0.00), so it is a property of the architecture at this scale, not bad luck.
+This is not new. The research plan already records that *"the registered baseline collapses outright on four of six assays"* and that CAPSD's latent reaches rank 1.0 and diverges to ~1e12. What three seeds add is that the divergence is **deterministic across seeds** (rank sd 0.00), so it is a property of the architecture at this scale, not bad luck.
 
 It also distorts the clause that passes. `one_step_vs_identity` mean is 0.2173, under the 0.25 bar -- but 77% of that value is CAPSD_AAV2S_Sinai_2021's single diverged 1.0000, and the other five assays average 0.0607. The clause passes on a mean that one divergence is three-quarters of.
 

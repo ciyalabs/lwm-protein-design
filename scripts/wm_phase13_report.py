@@ -363,9 +363,8 @@ def e2_big():
 
     sec = ["", "## Addendum — the 4,000-read arms (E2.4, E2.5)", "",
            "Training on singles only is what makes every test double unseen, but it leaves "
-           "the neural arms with **608 reads** — a regime where Phase 9 already established "
-           "that one-hot ridge wins on everything, so a loss there reads as data-starved as "
-           "much as representational. `BD_RSE_EXTRA=3392` appends labelled random sequences "
+           "the neural arms with **608 reads**, a regime in which one-hot ridge wins on "
+           "everything, so a loss there reads as data-starved as much as representational. `BD_RSE_EXTRA=3392` appends labelled random sequences "
            "for 4,000 reads total, the budget every other Phase 13 experiment uses. No "
            "double is added at any budget; the guard filters draws at Hamming distance <= 2 "
            "and a unit test enforces it. Registered before these arms ran.", "",
@@ -472,7 +471,7 @@ def e3():
            "mechanism is preferred only if it improves one-step latent error and rollout "
            "and does not cost precision@100. Effective rank and latent variance are "
            "diagnostics and are explicitly **not** selection criteria — selecting on rank "
-           "is the mistake Step 3.2 had to be re-scoped around.", "",
+           "is the mistake this criterion was written to avoid.", "",
            "| arm | p@100 | one-step latent MSE | rel. to do-nothing | rollout k=8 | "
            "eff. rank ratio | latent var |",
            "|---|---:|---:|---:|---:|---:|---:|"]
@@ -485,7 +484,7 @@ def e3():
     if "none" in arms:
         er = g("none", "effective_rank_ratio")
         record("E3.1", "the `none` arm collapses", er < 0.5,
-               f"`none` effective_rank_ratio {er:.3f} against the Step 3.2 bar of 0.5")
+               f"`none` effective_rank_ratio {er:.3f} against the registered bar of 0.5")
     if "sg" in arms:
         k8 = {a: g(a, "rollout_k8_vs_fixed_ref") for a in arms if a != "direct"}
         best = min(k8.values())

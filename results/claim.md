@@ -13,7 +13,7 @@ dated separately so that it can be checked.
 
 ## 1.1 The registered decision table has no row for what happened
 
-`RESEARCH_PLAN.md` Step 8.1 registered five outcome branches. The observed outcome set
+The research plan's Step 8.1 registered five outcome branches. The observed outcome set
 matches none of them.
 
 | hypothesis | registered branches assume | observed | source |
@@ -68,7 +68,7 @@ searches this surrogate can win"*. And the surrogate's own accounting says why:
 
 | what was added to the fitness model | margin | registered bar | source |
 |---|---:|---|---|
-| the whole 266k reward head over `RidgeCV(pooled_embedding ++ mutation_count)` | **+0.019**, and it **loses on median** | — | `RESEARCH_PLAN.md` §2.2; `data/processed/h1_benchmark.json` |
+| the whole 266k reward head over `RidgeCV(pooled_embedding ++ mutation_count)` | **+0.019**, and it **loses on median** | — | the research plan §2.2; `data/processed/h1_benchmark.json` |
 | published MSA-Transformer alignment prior | **+0.096** | > 0.05 **PASS** | `data/processed/gp_reward_zs-msa-transformer.json` |
 | ProteinMPNN site/structure kernel (Kermut eq. 1–2) | **+0.021** | > 0.05 **FAIL** | `data/processed/gp_reward_zs-msa-transformer_structkern.json` |
 | ProteinMPNN as a scalar mean term | **−0.002** | — | Step 2.4 |
@@ -254,7 +254,7 @@ project has none.
 | ICML 2027 | abstract **14 Jan 2027**, paper **22 Jan 2027** AoE; Rio de Janeiro, 31 Jul – 6 Aug 2027 | **REJECTED.** 7 weeks, and the main track is the wrong first venue for a pre-registered negative result | `icml.cc` call for papers / Dates, via search 2026-12-01 |
 | ICLR 2027 main track | abstract **18 Sep 2026**, paper **25 Sep 2026** | **PASSED** before this decision was reachable | `iclr.cc/Conferences/2027/Dates` |
 | MLSB (NeurIPS 2027) | ≈ Sept 2027 by the 2025 pattern (26 Sep 2025); non-archival | **FALLBACK** if the ICLR workshop route misses | 2025 call, via search |
-| Nature-family | — | **OUT OF REACH**, as registered. No wet lab | `RESEARCH_PLAN.md` §8.2 |
+| Nature-family | — | **OUT OF REACH**, as registered. No wet lab | the research plan §8.2 |
 
 ### The one open action with a date on it
 
@@ -670,7 +670,7 @@ full comparison.
 
 Separately, and for the first time, the proposal's world model was tested rather than
 assumed. See `results/wm_objectives.md`, `wm_planning.md`, `wm_rl.md` and `wm_real.md`.
-Those results are reported in `RESEARCH_PLAN.md` Phase 10; the short version is that the
+Those results are reported in the research plan's Phase 10; the short version is that the
 inverse-dynamics anchor costs precision, the full objective stack loses at every SIGReg
 weight across three decades, and an actor trained on imagined latent rollouts reaches the
 same policy as one trained on re-encoded states at a fraction of the compute — but loses to

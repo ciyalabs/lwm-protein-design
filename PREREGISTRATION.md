@@ -159,7 +159,7 @@ solve TrpB4, so a method that only wins at very large budgets has not shown what
 **Secondary landscapes:** TrpB4 and GB1, reported but not decisive — greedy already solves
 both at 5 restarts.
 
-**If missed:** H4 is reported as falsified. Per `RESEARCH_PLAN.md` Step 8.1 this is the
+**If missed:** H4 is reported as falsified. Per the research plan's Step 8.1 this is the
 "accurate latent dynamics, but planning gains are explained by additivity" paper, which given
 the Visani and Wittmann critiques is a genuine contribution. The trajectory benchmark
 (Contribution 2) stands in every branch.
@@ -426,7 +426,7 @@ the condition under which it would be the right tool.
 
 ## Phase 2 gate (2026-11-27): H1 FAILED, Phase 3 BLOCKED — superseded, kept for the record
 
-`RESEARCH_PLAN.md`'s Phase 2 gate carries the full statement. Recorded here because the
+The research plan's Phase 2 gate carries the full statement. Recorded here because the
 pre-registration is what the verdict is read against.
 
 **No threshold was edited in Phase 2.** H1's four conditions are unchanged and were re-read
@@ -2005,7 +2005,7 @@ pass requirements and ANDed them, so a gap below 2.0 would have been reported as
 
 That is backwards. H3 asserts that **no policy class will dominate when uncertainty is
 miscalibrated**, so a gap below 2.0 is the hypothesis being *supported*, not failed, and
-`RESEARCH_PLAN.md` says so in as many words: *"If missed: report no dominance."* The 2.0
+The research plan says so in as many words: *"If missed: report no dominance."* The 2.0
 is a detection criterion for whether any observed difference is larger than seed noise,
 not a bar the project has to clear.
 
@@ -2254,7 +2254,7 @@ claims to be arguing with, and no conclusion above may be drawn.
 ### ✅/❌ OUTCOME, 2026-12-02 — Phase 12.1 scored
 
 Run after `dacf0d6`, on an L40S, 12 arms × {d = 64, 128} × 5 seeds = 120 fits. No threshold
-was edited. Full report: `results/wm_perpos.md`; narrative in `RESEARCH_PLAN.md` Phase 12.
+was edited. Full report: `results/wm_perpos.md`; narrative in the research plan's Phase 12.
 
 **Harness check: 24 of 24 reproducing cells match the committed ablation to the digit**, so
 the conclusions below are admissible. (The check is hardware-dependent: the same code on a
@@ -2402,7 +2402,7 @@ are diagnostics and are **explicitly not** selection criteria.
 
 ### E4 — Does rollout fidelity decay with sequence length, holding everything else fixed?
 
-`RESEARCH_PLAN` "What remains" item 11: nine-step rollout holds on a 118-residue protein and
+The research plan's "What remains" item 11: nine-step rollout holds on a 118-residue protein and
 collapses on a 735-residue one, at every SIGReg weight, and **not** through memorisation —
 the collapsing one had 89% of its chain edges in training and the holding one 5%. Two real
 proteins differ in everything at once; a synthetic sweep varies only L. The `fixed-per-site`

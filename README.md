@@ -240,8 +240,10 @@ gradient. A test here fails if an intervention is not what it is described as.
 Working notes, planning documents, earlier-phase scripts and results, model checkpoints, embedding
 caches, and the PDFs of cited papers. All remain in `bio_dreamer`.
 
-`plan.yaml` and `PREREGISTRATION.md` cite `RESEARCH_PLAN.md`, which lives only in `bio_dreamer`.
-Nothing reads it; it is a citation, not a dependency.
+`plan.yaml` and `PREREGISTRATION.md` refer in places to the project's research plan, a working
+document kept in `bio_dreamer`. Nothing reads it, and nothing here depends on it: every registered
+threshold and every reading attached to a possible outcome is recorded in `plan.yaml` and
+`PREREGISTRATION.md` themselves.
 
 ## License
 

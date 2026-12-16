@@ -70,7 +70,7 @@ Best arm by `rank_preserved` mean: **lambda = 30**.
 
 > **The pass is not an artefact of that, and this is checked rather than assumed.** Clip every per-assay ratio at 1.0 and the mean reads **0.9342** against the `>= 0.7` bar — still a pass — while the `min` clause passes untouched at **0.7931**. So the frontier really does pass through the gate's corner.
 
-> **What the overshoot breaks is readability, which is what the gate was for.** A statistic unbounded above cannot distinguish a latent that preserves its input from one that inflates it 2.57x, so a pass cannot certify *absence of collapse* — only that the quantity moved. And the aggregate hides the per-assay story: CAPSD at 2.5668, Q6WV12 at 1.1006. `RESEARCH_PLAN.md` records the same pathology from the other direction, where pooling inflated the ratio by collapsing its *denominator*: a quantity that can exceed 1 by moving either term is not measuring preservation, whichever way it errs.
+> **What the overshoot breaks is readability, which is what the gate was for.** A statistic unbounded above cannot distinguish a latent that preserves its input from one that inflates it 2.57x, so a pass cannot certify *absence of collapse* — only that the quantity moved. And the aggregate hides the per-assay story: CAPSD at 2.5668, Q6WV12 at 1.1006. The research plan records the same pathology from the other direction, where pooling inflated the ratio by collapsing its *denominator*: a quantity that can exceed 1 by moving either term is not measuring preservation, whichever way it errs.
 
 ## Against the readings this replaces
 

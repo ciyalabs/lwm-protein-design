@@ -141,7 +141,7 @@ def main() -> None:
     T += ["", "Reference rows for contrast: "
           + ", ".join(f"`{k}` {v:+.3f}" for k, v in rho.items() if k in REFS)
           + ". A model can rank the whole landscape well and still put nothing from the "
-          "true top 100 in its own top 100, which is the disagreement Phase 9 was about.",
+          "true top 100 in its own top 100, which is why both metrics are reported.",
           ""]
     OUT.write_text("\n".join(T) + "\n")
     print(f"wrote {OUT.relative_to(ROOT)}")

@@ -227,8 +227,8 @@ def main() -> None:
         if arm != "direct" and deltas and np.mean(deltas) > 0:
             dm = f"**{dm}**"
         L.append(f"| {arm} | " + " | ".join(cells) + f" | {dm} |")
-    L += ["", "Scored on precision@100 because Phase 9 established that is what a planner "
-          "reads and that Spearman ranks model classes backwards; both are shown.", ""]
+    L += ["", "Scored on precision@100 because that is what a planner reads, and because "
+          "global Spearman can rank model classes in the opposite order; both are shown.", ""]
     OUT_MD.write_text("\n".join(L) + "\n")
     print(f"wrote {OUT_MD.relative_to(ROOT)}")
 

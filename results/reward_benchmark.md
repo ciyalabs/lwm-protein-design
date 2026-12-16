@@ -210,7 +210,7 @@ A fine-tune is last on it, on payoff rather than price.
 ## Phase 2 outcome (2026-11-27) — this report's verdict superseded, not reversed
 
 H1 still **FAILS** and Phase 3 stays blocked. What changed is the reward model and the
-quality of the explanation. `RESEARCH_PLAN.md`'s **Phase 2 gate** is the authoritative
+quality of the explanation. The research plan's **Phase 2 gate** is the authoritative
 statement; this section records only what it means for the numbers above.
 
 **The 266k head is no longer the reward model.** It was replaced by a Gaussian process:
