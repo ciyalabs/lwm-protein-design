@@ -11,7 +11,7 @@ Pulkit Agrawal, Ashvin Nair, Pieter Abbeel, Jitendra Malik, and Sergey Levine.
 \newblock Learning to poke by poking: Experiential learning of intuitive
   physics.
 \newblock In \emph{Advances in Neural Information Processing Systems},
-  volume~29, pp.\  5092--5100, 2016.
+  volume~29, pp.\  5074--5082, 2016.
 
 \bibitem[Assran et~al.(2023)Assran, Duval, Misra, Bojanowski, Vincent, Rabbat,
   LeCun, and Ballas]{assran2023ijepa}
@@ -48,7 +48,7 @@ David Brandfonbrener, Ofir Nachum, and Joan Bruna.
 Xinlei Chen and Kaiming He.
 \newblock Exploring simple siamese representation learning.
 \newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
-  and Pattern Recognition}, pp.\  15745--15753, 2021.
+  and Pattern Recognition}, pp.\  15750--15758, 2021.
 \newblock \doi{10.1109/CVPR46437.2021.01549}.
 
 \bibitem[Chua et~al.(2018)Chua, Calandra, McAllister, and Levine]{chua2018pets}
@@ -74,10 +74,10 @@ Jean-Bastien Grill, Florian Strub, Florent Altch{\'e}, Corentin Tallec,
   Pierre~H. Richemond, Elena Buchatskaya, Carl Doersch, Bernardo~Avila Pires,
   Zhaohan~Daniel Guo, Mohammad~Gheshlaghi Azar, Bilal Piot, Koray Kavukcuoglu,
   R{\'e}mi Munos, and Michal Valko.
-\newblock Bootstrap your own latent: A new approach to self-supervised
+\newblock Bootstrap your own latent - a new approach to self-supervised
   learning.
 \newblock In \emph{Advances in Neural Information Processing Systems},
-  volume~33, 2020.
+  volume~33, pp.\  21271--21284, 2020.
 
 \bibitem[Groth et~al.(2024)Groth, Kerrn, Olsen, Salomon, and
   Boomsma]{groth2024kermut}
@@ -91,7 +91,7 @@ Peter~M{\o}rch Groth, Mads~Herbert Kerrn, Lars Olsen, Jesper Salomon, and
 David Ha and J{\"u}rgen Schmidhuber.
 \newblock Recurrent world models facilitate policy evolution.
 \newblock In \emph{Advances in Neural Information Processing Systems},
-  volume~31, 2018.
+  volume~31, pp.\  2450--2462, 2018.
 
 \bibitem[Hafner et~al.(2019)Hafner, Lillicrap, Fischer, Villegas, Ha, Lee, and
   Davidson]{hafner2019planet}
@@ -108,9 +108,9 @@ Danijar Hafner, Timothy Lillicrap, Jimmy Ba, and Mohammad Norouzi.
 \newblock Dream to control: Learning behaviors by latent imagination.
 \newblock In \emph{International Conference on Learning Representations}, 2020.
 
-\bibitem[Hafner et~al.(2025)Hafner, Pa{\v{s}}ukonis, Ba, and
+\bibitem[Hafner et~al.(2025)Hafner, Pasukonis, Ba, and
   Lillicrap]{hafner2023dreamerv3}
-Danijar Hafner, Jurgis Pa{\v{s}}ukonis, Jimmy Ba, and Timothy Lillicrap.
+Danijar Hafner, Jurgis Pasukonis, Jimmy Ba, and Timothy Lillicrap.
 \newblock Mastering diverse control tasks through world models.
 \newblock \emph{Nature}, 640\penalty0 (8059):\penalty0 647--653, 2025.
 \newblock \doi{10.1038/s41586-025-08744-2}.
@@ -119,7 +119,7 @@ Danijar Hafner, Jurgis Pa{\v{s}}ukonis, Jimmy Ba, and Timothy Lillicrap.
 Michael Janner, Justin Fu, Marvin Zhang, and Sergey Levine.
 \newblock When to trust your model: Model-based policy optimization.
 \newblock In \emph{Advances in Neural Information Processing Systems},
-  volume~32, pp.\  12498--12509, 2019.
+  volume~32, pp.\  12487--12498, 2019.
 
 \bibitem[Jing et~al.(2022)Jing, Vincent, LeCun, and Tian]{jing2022dimensional}
 Li~Jing, Pascal Vincent, Yann LeCun, and Yuandong Tian.
@@ -133,15 +133,15 @@ Kadina~E. Johnston, Patrick~J. Almhjell, Ella~J. Watkins-Dulaney, Grace Liu,
   Nicholas~J. Porter, Jason Yang, and Frances~H. Arnold.
 \newblock A combinatorially complete epistatic fitness landscape in an enzyme
   active site.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 121:\penalty0
-  e2400439121, 2024.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 121\penalty0
+  (32):\penalty0 e2400439121, 2024.
 \newblock \doi{10.1073/pnas.2400439121}.
 
-\bibitem[Knop et~al.(2020)Knop, Tabor, Spurek, Podolak, Mazur, and
+\bibitem[Knop et~al.(2020)Knop, Spurek, Tabor, Podolak, Mazur, and
   Jastrz{\k{e}}bski]{knop2018cramerwold}
-Szymon Knop, Jacek Tabor, Przemys{\l}aw Spurek, Igor Podolak, Marcin Mazur, and
+Szymon Knop, Przemys{\l}aw Spurek, Jacek Tabor, Igor Podolak, Marcin Mazur, and
   Stanis{\l}aw Jastrz{\k{e}}bski.
-\newblock Cramer-wold autoencoder.
+\newblock Cramer-wold auto-encoder.
 \newblock \emph{Journal of Machine Learning Research}, 21\penalty0
   (164):\penalty0 1--28, 2020.
 
@@ -153,6 +153,8 @@ Alex Lamb, Riashat Islam, Yonathan Efroni, Aniket Didolkar, Dipendra Misra,
 \newblock Guaranteed discovery of control-endogenous latent states with
   multi-step inverse models.
 \newblock \emph{Transactions on Machine Learning Research}, 2023.
+\newblock ISSN 2835-8856.
+\newblock URL \url{https://openreview.net/forum?id=TNocbXm5MZ}.
 
 \bibitem[Li et~al.(2025)Li, Yang, Johnston, G{\"u}rsoy, Yue, and
   Arnold]{li2025evaluation}
@@ -160,25 +162,26 @@ Francesca-Zhoufan Li, Jason Yang, Kadina~E. Johnston, Emre G{\"u}rsoy, Yisong
   Yue, and Frances~H. Arnold.
 \newblock Evaluation of machine learning-assisted directed evolution across
   diverse combinatorial landscapes.
-\newblock \emph{Cell Systems}, 2025.
+\newblock \emph{Cell Systems}, 16\penalty0 (9):\penalty0 101387, 2025.
 \newblock \doi{10.1016/j.cels.2025.101387}.
 
 \bibitem[Nie et~al.(2026)Nie, Zhao, Luo, Fan, and Nie]{structevo2026}
 Zikun Nie, Suyuan Zhao, Yizhen Luo, Siqi Fan, and Zaiqing Nie.
 \newblock Structure-aware reinforcement learning for protein directed
-  evolution, 2026.
-\newblock Preprint, not peer reviewed.
+  evolution.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS
+  2026)}, 2026.
 
-\bibitem[Notin et~al.(2023{\natexlab{a}})Notin, Kollasch, Ritter, van Niekerk,
-  Paul, Spinner, Rollins, Shaw, Orenbuch, Weitzman,
-  et~al.]{notin2023proteingym}
-Pascal Notin, Aaron Kollasch, Daniel Ritter, Lood van Niekerk, Steffanie Paul,
-  Hansen Spinner, Nathan Rollins, Ada Shaw, Ruben Orenbuch, Ruth Weitzman,
-  et~al.
+\bibitem[Notin et~al.(2023{\natexlab{a}})Notin, Kollasch, Ritter, Van~Niekerk,
+  Paul, Spinner, Rollins, Shaw, Orenbuch, Weitzman, Frazer, Dias, Franceschi,
+  Gal, and Marks]{notin2023proteingym}
+Pascal Notin, Aaron Kollasch, Daniel Ritter, Lood Van~Niekerk, Steffanie Paul,
+  Han Spinner, Nathan Rollins, Ada Shaw, Rose Orenbuch, Ruben Weitzman,
+  Jonathan Frazer, Mafalda Dias, Dinko Franceschi, Yarin Gal, and Debora Marks.
 \newblock {ProteinGym}: Large-scale benchmarks for protein fitness prediction
   and design.
-\newblock \emph{Advances in Neural Information Processing Systems},
-  36:\penalty0 64331--64379, 2023{\natexlab{a}}.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36, pp.\  64331--64379, 2023{\natexlab{a}}.
 
 \bibitem[Notin et~al.(2023{\natexlab{b}})Notin, Weitzman, Marks, and
   Gal]{notin2023proteinnpt}
@@ -221,7 +224,7 @@ Victoria~O. Pokusaeva, Dinara~R. Usmanova, Ekaterina~V. Putintseva, Lorena
 Julian Schrittwieser, Ioannis Antonoglou, Thomas Hubert, Karen Simonyan,
   Laurent Sifre, Simon Schmitt, Arthur Guez, Edward Lockhart, Demis Hassabis,
   Thore Graepel, Timothy Lillicrap, and David Silver.
-\newblock Mastering atari, go, chess and shogi by planning with a learned
+\newblock Mastering {Atari}, {Go}, chess and shogi by planning with a learned
   model.
 \newblock \emph{Nature}, 588\penalty0 (7839):\penalty0 604--609, 2020.
 \newblock \doi{10.1038/s41586-020-03051-4}.
@@ -237,10 +240,12 @@ Rajarshi SinhaRoy, Alexander Tauber, and Georg K{\"u}nze.
 
 \bibitem[Tran et~al.(2026)Tran, Nemeth, Bartie, Chandrasekaran, Fanton, Moon,
   Hie, Konermann, and Hsu]{tran2026multievolve}
-Tran, Nemeth, Bartie, Chandrasekaran, Fanton, Moon, Hie, Konermann, and Hsu.
+Vincent~Q. Tran, Matthew Nemeth, Liam~J. Bartie, Sita~S. Chandrasekaran, Alison
+  Fanton, Hyungseok~C. Moon, Brian~L. Hie, Silvana Konermann, and Patrick~D.
+  Hsu.
 \newblock Rapid directed evolution guided by protein language models and
   epistatic interactions.
-\newblock \emph{Science}, February 2026.
+\newblock \emph{Science}, 392\penalty0 (6798):\penalty0 eaea1820, 2026.
 \newblock \doi{10.1126/science.aea1820}.
 
 \bibitem[Visani et~al.(2026)Visani, Verma, and DeWitt]{visani2026additive}
