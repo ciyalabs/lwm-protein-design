@@ -64,7 +64,10 @@
        in protein design, and what current benchmarks cannot show}
 
 \ifdefined\preprintbuild
-  \author{\name Loghman Samani \email loghmansamani@ciyalabs.com \\
+  % \email carries an \hfill, which pushes the address to the right margin.
+  % \addr is the same style without it, so the three lines stack flush left.
+  \author{\name Loghman Samani \\
+          \addr loghmansamani@ciyalabs.com \\
           \addr Ciya Labs, Ludwigsburg, Germany}
 \else
   \author{\name Anonymous \email anonymous@example.com}
@@ -1129,6 +1132,19 @@ screening baselines, using evaluation data that tests composition across mutatio
 prediction from prior measurement. Building that evaluation setting, alongside experimental validation, is the
 necessary next step, and it is a prerequisite for anyone hoping to report a positive result in this direction.
 
+% Only the public preprint names the repository: linking it from the anonymous
+% submission would break TMLR's double-blind review.
+\ifdefined\preprintbuild
+\subsubsection*{Code and Data Availability}
+
+The code, the committed result files behind every number reported here, the pre-registration record and the scoring
+script are available at \url{https://github.com/ciyalabs/lwm-protein-design}. Running
+\texttt{scripts/wm\_phase13\_report.py} re-derives all twenty-one registered outcomes from the committed results
+without a GPU and without downloading any input data. The two input corpora are public: the ProteinGym substitution
+release from \url{https://proteingym.org} and the SSMuLA landscapes, with the expected paths given in the
+repository's \texttt{README.md}.
+
+\fi
 \subsubsection*{Broader Impact Statement}
 
 This work is computational and reports a negative result, so its direct risks are limited. Methods that improve
