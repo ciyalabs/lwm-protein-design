@@ -364,3 +364,6 @@ paper/review/
 
 # The assembled TMLR submission package; rebuild it rather than tracking it.
 submission/
+
+# The preprint build (named authors) -- regenerate with paper/mlbio2027/make_preprint.sh
+paper/mlbio2027/preprint.*

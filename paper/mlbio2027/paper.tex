@@ -32,7 +32,17 @@
 % replace a \needcite with a reference written from memory. See the plan's section 2.
 
 \documentclass[10pt]{article}
-\usepackage{tmlr}
+% Two builds come from this one file, so the submitted and public versions can
+% never drift apart. Default: the anonymous double-blind submission. Defining
+% \preprintbuild selects tmlr.sty's own preprint mode -- named authors, no
+% "under review" running head -- for arXiv or bioRxiv:
+%   pdflatex -jobname=preprint "\def\preprintbuild{}\input{paper.tex}"
+% See make_preprint.sh, which runs the full sequence.
+\ifdefined\preprintbuild
+  \usepackage[preprint]{tmlr}
+\else
+  \usepackage{tmlr}
+\fi
 % tmlr.sty already loads fontenc with T1. Kept explicit because refs.bib contains the ogonek
 % and stroke accents of Polish author names (Jastrz\k{e}bski, Spurek), which under OT1 raise
 % "Command \k unavailable in encoding OT1" and drop the character.
@@ -53,7 +63,12 @@
 \title{A pre-registered negative result for latent world models\\
        in protein design, and what current benchmarks cannot show}
 
-\author{\name Anonymous \email anonymous@example.com}
+\ifdefined\preprintbuild
+  \author{\name Loghman Samani \email info@ciyalabs.com \\
+          \addr Ciya Labs, Ludwigsburg, Germany}
+\else
+  \author{\name Anonymous \email anonymous@example.com}
+\fi
 
 \def\month{MM}  % Insert correct month for the camera-ready version.
 \def\year{YYYY} % Insert correct year for the camera-ready version.
