@@ -13,7 +13,7 @@
 #   - `frontend/`    — Next.js/React web application
 #
 # Dependency groups:
-#   (core)  tracker + analysis. Enough for RESEARCH_PLAN.md step 1.1,
+#   (core)  tracker + analysis. Enough for step 1.1 of the plan,
 #           the epistasis audit, which needs no neural network.
 #   [ml]    PyTorch and the protein model stack, for steps 1.2 onward.
 #   [dev]   tests and linting.
@@ -23,7 +23,7 @@
 # Install everything for research work:
 #   uv venv --python 3.12 .venv && uv pip install -e ".[ml,dev]"
 #
-# Not installable via pip — see RESEARCH_PLAN.md step 0.2:
+# Not installable via pip:
 #   foldseek            3Di structure tokens
 #   hmmer / MMseqs2     MSA retrieval for the static context Φ(WT)
 #   HypercubeME         github.com/ivankovlab/HypercubeME (clone)

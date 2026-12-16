@@ -213,31 +213,24 @@ __marimo__/
 
 
 # specific files/folders
-loghman_samani_cv.tex
-loghman_samani_cv.pdf
-loghman_samani_cv.out
-loghman_samani_cv.aux
-loghman_samani_cv.log
 
-# LaTeX build products of proposal.tex -- regenerate with three pdflatex passes
-# (needs texlive-science for algorithm.sty). The .tex is the source of record.
+# LaTeX build products of the project proposal -- regenerate with three pdflatex
+# passes (needs texlive-science for algorithm.sty). The .tex is the source of record.
 proposal.pdf
 proposal.aux
 proposal.out
 proposal.toc
 init.txt
 .codex
-phd_proposal.tex
 
 
 CLAUDE.md
 roadmap.md
-phd_proposal.md
 
 # ── Experiment tracker ──
 # The SQLite ledger is a local working store (binary, merge-conflict-prone).
 # The committed record is results/summary.json + results/RESULTS.md, written by
-# `bdtrack export`. See RESEARCH_PLAN.md step 0.5.
+# `bdtrack export`.
 results/tracking.db
 results/tracking.db-wal
 results/tracking.db-shm
