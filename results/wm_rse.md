@@ -37,7 +37,7 @@ Training on singles only is what makes every test double unseen, but it leaves t
 | `sig0.1` | 0.113 | 0.127 | 12.69 | 0.570 |
 | `all-pp` | 0.046 | 0.050 | 5.27 | 0.237 |
 
-at 4,000 reads: a world-model arm exceeds `additive` recall by > 0.05 in 5 of 5 seeds; per-seed margins +0.087(sig0.1), +0.058(dyn-pp), +0.114(sig0.1), +0.110(sig0.1), +0.050(sig0.1)
+at 4,000 reads: a world-model arm exceeds `additive` recall by > 0.05 in 5 of 5 seeds; per-seed margins +0.0870(sig0.1), +0.0582(dyn-pp), +0.1142(sig0.1), +0.1100(sig0.1), +0.0503(sig0.1)
 
 `direct` RSE recall@N 0.071 at 4,000 reads vs 0.078 at 608 reads
 

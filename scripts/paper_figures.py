@@ -19,8 +19,7 @@ from __future__ import annotations
 
 import glob
 import json
-import subprocess
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 import matplotlib
@@ -78,67 +77,84 @@ def fig_intervention() -> None:
     cells = sorted({(r["d"], r["seed"]) for r in rows})
     arms = ["inv", "inv-detach", "inv-pp", "inv-pp-detach"]
     cut = {"inv": False, "inv-pp": False, "inv-detach": True, "inv-pp-detach": True}
+    # Two blocks, pooled head then residue-level head, with a gap between them so the
+    # attached/detached pair in each block reads as one comparison.
+    ypos = {"inv": 0.0, "inv-detach": 1.0, "inv-pp": 2.35, "inv-pp-detach": 3.35}
 
     deltas = {a: [by[(a, d, s)]["precision_at_k"] - by[("direct", d, s)]["precision_at_k"]
                   for d, s in cells] for a in arms}
     res = {a: [by[(a, d, s)]["inv_acc_res"] for d, s in cells] for a in arms}
     chance_res = rows[0]["inv_chance_res"]
 
-    fig, (axA, axB) = plt.subplots(1, 2, figsize=(6.6, 2.75))
+    fig, (axA, axB) = plt.subplots(1, 2, figsize=(6.6, 2.6), sharey=True,
+                                   gridspec_kw={"wspace": 0.08})
 
-    # ---- panel A: paired delta against the reward-only reference
-    axA.axhline(0.0, color=MUTE, lw=0.9, ls=(0, (4, 2.5)), zorder=1)
-    for i, a in enumerate(arms):
+    def strip(ax, values, y, col):
+        """One row of per-cell points with a mean marker.
+
+        Coincident cells are drawn once and carry a count, rather than being stacked
+        vertically: the vertical direction holds no quantity in this panel.
+        """
+        tally = Counter(round(v, 6) for v in values)
+        for v, n in sorted(tally.items()):
+            ax.scatter([v], [y], s=17, facecolor="white", edgecolor=col,
+                       linewidth=0.9, zorder=3)
+            # A row whose cells are all equal is described by its annotation, so the
+            # count would only repeat it.
+            if n > 1 and len(tally) > 1:
+                ax.annotate(f"{n}", (v, y), textcoords="offset points", xytext=(4.0, 3.0),
+                            ha="left", va="bottom", fontsize=6.5, color=col, zorder=4)
+        m = sum(values) / len(values)
+        ax.plot([m, m], [y - 0.30, y + 0.30], color=col, lw=2.0,
+                solid_capstyle="round", zorder=2)
+        return m
+
+    # ---- panel (a): change in precision@100 against the reward-only reference
+    axA.axvline(0.0, color=MUTE, lw=0.8, zorder=1)
+    for a in arms:
         col = CUT if cut[a] else HARM
-        vals = deltas[a]
-        axA.scatter([i] * len(vals), vals, s=20, facecolor="white", edgecolor=col,
-                    linewidth=1.0, zorder=3)
-        m = sum(vals) / len(vals)
-        axA.plot([i - 0.26, i + 0.26], [m, m], color=col, lw=2.0, solid_capstyle="round",
-                 zorder=4)
+        m = strip(axA, deltas[a], ypos[a], col)
         if not cut[a]:
-            axA.annotate(f"{m:+.3f}", (i, m), textcoords="offset points",
-                         xytext=(0, -13), ha="center", fontsize=8, color=INK)
-    axA.set_xticks(range(len(arms)))
-    axA.set_xticklabels(arms, family="monospace", fontsize=7.6, rotation=18, ha="right",
-                        rotation_mode="anchor")
-    axA.set_xlim(-0.5, len(arms) - 0.5)
-    axA.set_ylim(-0.1, 0.06)
-    axA.set_yticks([-0.10, -0.05, 0.0, 0.05])
-    axA.set_ylabel("Change in precision@100\nagainst the reward-only reference")
-    axA.set_title("(a)", loc="left", fontweight="bold", pad=6)
-    axA.yaxis.grid(True, color=GRID, lw=0.6)
-    axA.set_axisbelow(True)
-    tidy(axA)
+            axA.annotate(f"mean {m:+.3f}", (m, ypos[a] - 0.42), ha="center",
+                         va="bottom", fontsize=7.6, color=INK)
+    axA.annotate("every cell identical\nto the reference", (0.0, ypos["inv-detach"]),
+                 textcoords="offset points", xytext=(7, 0), va="center", ha="left",
+                 fontsize=7.2, color=MUTE, linespacing=1.25)
+    axA.set_xlim(-0.105, 0.062)
+    axA.set_xticks([-0.10, -0.05, 0.0, 0.05])
+    axA.set_xlabel("Change in precision@100")
+    axA.set_title("(a)  against the reward-only reference", loc="left", fontsize=8.6,
+                  color=INK, pad=5)
+    axA.xaxis.grid(True, color=GRID, lw=0.6)
 
-    # ---- panel B: the inverse head's own task
-    for i, a in enumerate(arms):
-        col = CUT if cut[a] else HARM
-        m = sum(res[a]) / len(res[a])
-        axB.barh(i, m, height=0.56, color=col, edgecolor="white", linewidth=1.4, zorder=3)
-        axB.annotate(f"{m:.3f}", (m, i), textcoords="offset points", xytext=(5, 0),
-                     va="center", fontsize=8, color=INK)
-    axB.set_ylim(len(arms) - 0.45, -0.95)
-    axB.axvline(chance_res, color=MUTE, lw=0.9, ls=(0, (4, 2.5)), zorder=4)
-    axB.annotate(f"chance {chance_res:.3f}", (chance_res, -0.72),
-                 textcoords="offset points", xytext=(4, 0), fontsize=7.4, color=MUTE,
-                 style="italic", va="center")
-    axB.set_yticks(range(len(arms)))
-    axB.set_yticklabels(arms, family="monospace", fontsize=7.8)
-    axB.set_xlim(0, 1.06)
+    # ---- panel (b): the inverse head's own held-out task
+    axB.axvline(chance_res, color=MUTE, lw=0.8, zorder=1)
+    for a in arms:
+        strip(axB, res[a], ypos[a], CUT if cut[a] else HARM)
+    axB.annotate("chance", (chance_res, -0.62), textcoords="offset points", xytext=(3, 0),
+                 fontsize=7.2, color=MUTE, va="center")
+    axB.set_xlim(0, 1.0)
     axB.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
-    axB.set_xlabel("Held-out residue accuracy of the inverse head")
-    axB.set_title("(b)", loc="left", fontweight="bold", pad=6)
+    axB.set_xlabel("Held-out residue accuracy")
+    axB.set_title("(b)  of the inverse head itself", loc="left", fontsize=8.6,
+                  color=INK, pad=5)
     axB.xaxis.grid(True, color=GRID, lw=0.6)
-    axB.set_axisbelow(True)
-    tidy(axB)
 
-    handles = [Patch(facecolor=HARM, label="gradient reaches the encoder"),
-               Patch(facecolor=CUT, label="gradient detached")]
+    for ax in (axA, axB):
+        ax.set_ylim(3.9, -0.78)
+        ax.set_axisbelow(True)
+        tidy(ax, ("top", "right", "left"))
+        ax.tick_params(axis="y", length=0)
+    axA.set_yticks([ypos[a] for a in arms])
+    axA.set_yticklabels(arms, family="monospace", fontsize=7.8)
+
+    handles = [Line2D([], [], marker="o", linestyle="none", markerfacecolor="white",
+                      markeredgecolor=c, markeredgewidth=1.0, markersize=4.5, label=t)
+               for c, t in ((HARM, "gradient reaches the encoder"),
+                            (CUT, "gradient detached"))]
     fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False,
-               bbox_to_anchor=(0.5, -0.11))
-    fig.tight_layout()
-    fig.savefig(OUT / "fig_intervention.pdf")
+               bbox_to_anchor=(0.54, -0.17), handletextpad=0.5, columnspacing=2.4)
+    fig.savefig(OUT / "fig_intervention.pdf", bbox_inches="tight")
     plt.close(fig)
     print(f"fig_intervention.pdf  cells={len(cells)}  "
           f"deltas={{{', '.join(f'{a}:{sum(deltas[a])/len(deltas[a]):+.4f}' for a in arms)}}}")
@@ -152,23 +168,26 @@ def fig_composition() -> None:
     counts = Counter(v["order_max"] for v in usable.values())
     assert sum(counts.values()) == 68, sum(counts.values())
 
-    fig, ax = plt.subplots(figsize=(6.6, 2.1))
+    fig, ax = plt.subplots(figsize=(6.6, 2.35))
     lo, hi = 5, 9
-    ax.axvspan(lo - 0.5, hi + 0.5, color=BAND, zorder=0)
-    ax.annotate("no assay with\nmaximum order 5–9", ((lo + hi) / 2, 50),
-                ha="center", va="top", fontsize=7.2, color=MUTE, linespacing=1.3,
-                zorder=2)
+    ax.axvspan(lo - 0.5, hi + 0.5, color=BAND, zorder=0, linewidth=0)
+    ax.annotate("no assay in this range", ((lo + hi) / 2, 28), ha="center", va="center",
+                rotation=90, fontsize=7.2, color=MUTE, zorder=2)
+
     orders = sorted(counts)
-    ax.bar(orders, [counts[o] for o in orders], width=0.82, color=CUT,
-           edgecolor="white", linewidth=0.8, zorder=3)
+    ax.bar(orders, [counts[o] for o in orders], width=1.1, color=CUT, zorder=3)
+    # Every bar is labelled because seven of the nine are one or two assays tall and
+    # cannot be read off the axis at this scale.
     for o in orders:
         ax.annotate(str(counts[o]), (o, counts[o]), textcoords="offset points",
-                    xytext=(0, 3), ha="center", fontsize=7.6, color=INK)
+                    xytext=(0, 3.5), ha="center", fontsize=7.4, color=INK)
+
     ax.set_xlabel("Maximum mutation order present in the assay")
     ax.set_ylabel("Assays")
-    ax.set_xlim(0.3, 44)
+    ax.set_xlim(-0.5, 45)
     ax.set_ylim(0, 56)
-    ax.set_xticks([1, 2, 4, 10, 13, 15, 23, 28, 43])
+    ax.set_xticks(orders)
+    ax.set_xticklabels([str(o) for o in orders], fontsize=8)
     ax.set_yticks([0, 20, 40])
     ax.yaxis.grid(True, color=GRID, lw=0.6)
     ax.set_axisbelow(True)
@@ -177,114 +196,6 @@ def fig_composition() -> None:
     fig.savefig(OUT / "fig_composition.pdf")
     plt.close(fig)
     print(f"fig_composition.pdf   orders={dict(sorted(counts.items()))}")
-
-
-# ---------------------------------------------------------------- figure 3
-REG_COMMITS = [
-    ("dacf0d6", "Register Phase 12.1 before running it"),
-    ("ea87268", "Register Phase 13 before running it"),
-    ("02d3c87", "Register an E1 addendum"),
-    ("c769826", "Register an E2 addendum (E2.4, E2.5)"),
-    ("f2f7cac", "Narrow E1.4 to $d=128$"),
-    ("394ef8a", "Register a second E2 addendum"),
-    ("1fb40ae", "Register the HIS3 diagnostic"),
-    ("2c67103", "Register three experiments"),
-]
-
-
-def _git(*args: str) -> str:
-    return subprocess.run(["git", "-C", str(ROOT), *args],
-                          capture_output=True, text=True, check=True).stdout
-
-
-def fig_registration() -> None:
-    """Panel A: how clean each registering commit is. Panel B: all 21 outcomes."""
-    rowinfo = []
-    for sha, label in REG_COMMITS:
-        names = _git("show", "--stat", "--name-only", "--format=", sha).splitlines()
-        n_res = sum(1 for n in names if n.startswith("results/"))
-        date = _git("log", "-1", "--format=%ad", "--date=short", sha).strip()
-        rowinfo.append((sha, label, date, n_res))
-
-    import sys, io, contextlib
-    sys.path.insert(0, str(ROOT / "scripts"))
-    import wm_phase13_report as rep
-    with contextlib.redirect_stdout(io.StringIO()):
-        rep.main()
-    verdicts = [(t, ok) for t, _claim, ok, _d in rep.VERDICTS]
-    assert len(verdicts) == 21, len(verdicts)
-    groups: dict[str, list[tuple[str, bool]]] = defaultdict(list)
-    for tag, ok in verdicts:
-        groups[tag.split(".")[0]].append((tag, ok))
-    for g in groups:
-        groups[g].sort()
-
-    fig, (axA, axB) = plt.subplots(
-        2, 1, figsize=(6.6, 4.9), gridspec_kw={"height_ratios": [1.1, 1]})
-
-    # ---- panel A
-    ys = range(len(rowinfo))
-    for y, (sha, label, date, n_res) in zip(ys, rowinfo):
-        col = HARM if n_res else CUT
-        axA.plot([0, max(n_res, 0.001)], [y, y], color=col, lw=1.6, zorder=2,
-                 solid_capstyle="round")
-        axA.scatter([n_res], [y], s=34, color=col, zorder=3)
-        txt = "no result file" if n_res == 0 else f"{n_res} result files in the same commit"
-        axA.annotate(txt, (n_res, y), textcoords="offset points", xytext=(9, 0),
-                     va="center", fontsize=7.8, color=INK if n_res else MUTE,
-                     fontweight="bold" if n_res else "normal")
-    axA.set_yticks(list(ys))
-    axA.set_yticklabels([f"{d}  {sha}  {lab}" for sha, lab, d, _ in rowinfo], fontsize=7.6)
-    axA.invert_yaxis()
-    axA.set_xlim(-0.08, 3.3)
-    axA.set_xticks([0, 1, 2, 3])
-    axA.set_xlabel("files under results/ present in the registering commit")
-    axA.set_title("A. Seven of eight registering commits contain no result at all",
-                  loc="left")
-    axA.xaxis.grid(True, color=GRID, lw=0.6)
-    axA.set_axisbelow(True)
-    tidy(axA)
-
-    # ---- panel B
-    order = sorted(groups)
-    for yi, g in enumerate(order):
-        for xi, (tag, ok) in enumerate(groups[g]):
-            col = CUT if ok else HARM
-            axB.scatter([xi], [yi], s=150, facecolor="white", edgecolor=col, linewidth=1.3,
-                        zorder=2)
-            axB.annotate(r"$\checkmark$" if ok else r"$\times$", (xi, yi),
-                         ha="center", va="center", fontsize=10, color=col, zorder=3)
-
-    n_hold = sum(1 for _, ok in verdicts if ok)
-    axB.set_yticks(range(len(order)))
-    axB.set_yticklabels(order, fontsize=8.5)
-    axB.invert_yaxis()
-    nmax = max(len(v) for v in groups.values())
-    axB.set_xticks(range(nmax))
-    axB.set_xticklabels([str(i + 1) for i in range(nmax)], fontsize=8)
-    axB.set_xlim(-0.6, nmax - 0.4)
-    axB.set_ylim(len(order) - 0.5, -0.6)
-    axB.set_xlabel("prediction index within the experiment", fontsize=8.5)
-    axB.tick_params(axis="x", length=0)
-    axB.set_title(f"B. All {len(verdicts)} registered predictions, as scored: "
-                  f"{n_hold} held, {len(verdicts) - n_hold} did not", loc="left")
-    for s in ("top", "right", "left", "bottom"):
-        axB.spines[s].set_visible(False)
-    axB.tick_params(axis="y", length=0)
-
-    handles = [Line2D([], [], marker="o", color=CUT, markerfacecolor="white", lw=0,
-                      markersize=7, label=r"$\checkmark$  prediction held"),
-               Line2D([], [], marker="o", color=HARM, markerfacecolor="white", lw=0,
-                      markersize=7, label=r"$\times$  prediction did not hold"),
-               Patch(facecolor=HARM, label="commit also carried results")]
-    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False,
-               bbox_to_anchor=(0.5, -0.055))
-    fig.tight_layout()
-    fig.savefig(OUT / "fig_registration.pdf")
-    plt.close(fig)
-    print(f"fig_registration.pdf  commits={[(s, n) for s, _, _, n in rowinfo]} "
-          f"hold={n_hold}/{len(verdicts)}")
-
 
 
 # ---------------------------------------------------------------- figure 4
@@ -325,22 +236,23 @@ def fig_accounting() -> None:
     ncells = [n for _, n, _ in table]
     ratios = [r for _, _, r in table]
 
-    fig, ax = plt.subplots(figsize=(3.5, 2.6))
+    fig, ax = plt.subplots(figsize=(3.6, 2.7))
 
+    # A threshold, not a gridline: at parity the model buys nothing over screening.
     ax.axhline(1.0, color=MUTE, lw=0.9, ls=(0, (4, 2.5)), zorder=1)
     ax.annotate("parity", (budgets[-1], 1.0), textcoords="offset points",
-                xytext=(0, 6), ha="right", fontsize=7.4, color=MUTE, style="italic")
-    ax.plot(budgets, ratios, color=CUT, lw=1.6, marker="o", markersize=5.5,
-            markerfacecolor="white", markeredgewidth=1.4, zorder=3, clip_on=False)
+                xytext=(0, 7), ha="right", fontsize=7.4, color=MUTE)
+    ax.plot(budgets, ratios, color=CUT, lw=2.0, marker="o", markersize=6.5,
+            markerfacecolor="white", markeredgewidth=1.6, zorder=3, clip_on=False)
     for b, n, r in table:
         ax.annotate(f"{r}$\\times$", (b, r), textcoords="offset points",
-                    xytext=(0, 9), ha="center", fontsize=7.6, color=INK)
+                    xytext=(0, 10), ha="center", fontsize=7.8, color=INK)
     ax.set_xscale("log", base=2)
     ax.set_xticks(budgets)
     ax.set_xticklabels([f"{b:,}\n$n={n}$" for b, n in zip(budgets, ncells)], fontsize=7.6)
     ax.minorticks_off()
     ax.set_xlim(72, 8200)
-    ax.set_ylim(0, 6.4)
+    ax.set_ylim(0, 6.2)
     ax.set_yticks([0, 2, 4, 6])
     ax.set_xlabel("Budget (distinct oracle reads)")
     ax.set_ylabel("Median advantage over\nbudget-matched screening")
@@ -357,11 +269,4 @@ if __name__ == "__main__":
     fig_intervention()
     fig_composition()
     fig_accounting()
-    # The registration figure is not used by the current paper and needs the git
-    # history of the registering commits. Keep it regenerable where that history
-    # exists, without blocking the figures the paper does use.
-    try:
-        fig_registration()
-    except Exception as exc:  # noqa: BLE001 - reported, not swallowed
-        print(f"fig_registration.pdf  SKIPPED: {type(exc).__name__}: {exc}")
     print(f"\n-> {OUT}")

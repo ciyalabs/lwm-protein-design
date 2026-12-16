@@ -347,9 +347,11 @@ def e2_big():
         per.append((best - float(np.mean(b)), who))
         if best - float(np.mean(b)) > 0.05:
             wins += 1
+    # Four decimals here, not three: the smallest margin rounds to the threshold itself
+    # at three, which makes a strict ">" verdict unreadable from the printed number.
     d4 = (f"at 4,000 reads: a world-model arm exceeds `additive` recall by > 0.05 in {wins} "
           f"of {len(per)} seeds; per-seed margins "
-          + ", ".join(f"{m:+.3f}({w})" for m, w in per))
+          + ", ".join(f"{m:+.4f}({w})" for m, w in per))
     record("E2.4", "the negative survives a matched data budget", wins <= len(per) // 2, d4)
 
     def mean_arm(rows, arm):
