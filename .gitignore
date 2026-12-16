@@ -368,3 +368,6 @@ paper/mlbio2027/*.out
 
 # The review working directory: the reviewed manuscript it holds is now paper/mlbio2027/paper.tex.
 paper/review/
+
+# The assembled TMLR submission package; rebuild it rather than tracking it.
+submission/
